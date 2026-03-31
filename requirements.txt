@@ -1,0 +1,39 @@
+# Energy Demand Forecasting Experiment (GPU-Optimized)
+# SARIMAX vs XGBoost vs LSTM vs Chronos-2
+
+# Core
+pandas>=2.0.0
+numpy>=1.24.0
+matplotlib>=3.7.0
+scikit-learn>=1.3.0
+
+# Models
+xgboost>=2.0.0             # GPU: auto-detects CUDA
+statsmodels>=0.14.0
+pmdarima>=2.0.0             # For auto_arima (optional but recommended)
+chronos-forecasting         # Amazon Chronos-2
+scipy>=1.11.0               # For CRPS (Gaussian closed-form)
+
+# PyTorch — INSTALL THE CUDA VERSION FOR GPU
+# Option A: pip (auto-detects CUDA)
+torch>=2.0.0
+
+# Option B: If pip doesn't pick up CUDA, install manually:
+# pip install torch --index-url https://download.pytorch.org/whl/cu121
+# (replace cu121 with your CUDA version: cu118, cu121, cu124)
+
+# Utilities
+jupyter
+ipykernel
+
+# ============================================================
+# GPU SETUP CHECKLIST:
+#
+# 1. Verify CUDA: nvidia-smi
+# 2. Verify PyTorch sees GPU: python -c "import torch; print(torch.cuda.is_available())"
+# 3. Verify XGBoost sees GPU: python -c "import xgboost; print(xgboost.__version__)"
+#
+# If torch.cuda.is_available() returns False:
+#   pip uninstall torch
+#   pip install torch --index-url https://download.pytorch.org/whl/cu121
+# ============================================================
